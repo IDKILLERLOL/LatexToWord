@@ -124,13 +124,13 @@ Private Sub ProcessPattern(ByVal story As Range, ByVal pattern As String, _
             failed = failed + 1
         Else
             matchStart = story.Start + matchItem.FirstIndex
-            Set replaceRange = story.Document.Range( _
-                matchStart, matchStart + matchItem.Length)
+            Set replaceRange = story.Duplicate
+            replaceRange.SetRange Start:=matchStart, End:=matchStart + matchItem.Length
             replaceRange.Text = prefix & body
 
-            Set mathRange = story.Document.Range( _
-                matchStart + Len(prefix), _
-                matchStart + Len(prefix) + Len(body))
+            Set mathRange = story.Duplicate
+            mathRange.SetRange Start:=matchStart + Len(prefix), _
+                               End:=matchStart + Len(prefix) + Len(body)
 
             If TryBuildEquation(mathRange) Then
                 converted = converted + 1
