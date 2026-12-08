@@ -2,12 +2,13 @@
 
 Convert common LaTeX-style math in Microsoft Word into native, editable Word equations using VBA and Word's built-in equation engine.
 
-> **Compatibility:** Desktop Microsoft Word for Windows. This is a VBA macro/template, not an Office.js add-in. Word for the web and mobile Word do not run VBA macros.
+> **Compatibility:** Desktop Microsoft Word for Windows. Word for the web and mobile Word do not run VBA macros.
 
-## Files
+## Project file
 
-- [src/LatexToWord.bas](src/LatexToWord.bas) — importable VBA source module.
-- [releases/LatexToWord.dotm](releases/LatexToWord.dotm) — macro-enabled Word template. If it embeds an older module, import the current `.bas` file into it and save again.
+- [src/LatexToWord.bas](src/LatexToWord.bas) — the importable VBA module and source of truth.
+
+There is no prebuilt Word template. Import the module into your own document or Word template; this avoids distributing a template that could contain an outdated macro.
 
 ## Supported input patterns
 
@@ -15,7 +16,7 @@ Convert common LaTeX-style math in Microsoft Word into native, editable Word equ
 
 - `\( ... \)` — inline math
 - `\[ ... \]` — display math
-- Doubled-backslash forms `\\( ... \\\)` and `\\[ ... \\\]` found in escaped text
+- Doubled-backslash forms for delimiters that have been escaped in source text
 - `$ ... $` — conservative, same-paragraph inline math
 - `$$ ... $$` — display math
 
@@ -25,7 +26,7 @@ Matching begin/end blocks for: `equation`, `equation*`, `align`, `align*`, `alig
 
 The expression body is passed to Word's equation object model. Common constructs often accepted by Word include fractions, roots, superscripts/subscripts, Greek letters, sums, integrals, operators, and relations. Exact support depends on Word version and its LaTeX equation-input implementation.
 
-## Install by importing the VBA module
+## Install
 
 1. Open the document in desktop Word for Windows.
 2. Press **Alt+F11** to open the Visual Basic Editor.
@@ -35,16 +36,6 @@ The expression body is passed to Word's equation object model. Common constructs
 6. Return to Word, press **Alt+F8**, select `ConvertAllLatexToWordMath`, and click **Run**.
 
 To convert only selected text, select it first and run `ConvertSelectedLatexToWordMath`.
-
-## Install the .dotm template
-
-1. Download `releases/LatexToWord.dotm` from this repository.
-2. In Word, open **File → Options → Advanced → File Locations → Startup** to locate the Word Startup folder.
-3. Close Word, copy the template into that folder, and reopen Word.
-4. If Word blocks macros, review **Trust Center → Trust Center Settings**. Prefer a trusted location and only enable macros from sources you trust.
-5. Run `ConvertAllLatexToWordMath` with **Alt+F8**.
-
-The `.bas` file is the source of truth. If the template embeds an older module, import the current source into the template using the VBA Editor and save it as `.dotm`.
 
 ## Optional keyboard shortcut
 
